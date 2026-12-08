@@ -1,0 +1,32 @@
+{
+  "source": "Deterministic simulated November 2026 utilization",
+  "profiles": {
+    "dev-ec2": {
+      "coverage": "Reviewed idle subset of the development fleet",
+      "days": 30,
+      "cpu_peak": 5,
+      "memory_peak": 17,
+      "network_peak": 1.6
+    },
+    "shop-ec2": {
+      "coverage": "Production web pool",
+      "days": 30,
+      "cpu_peak": 34,
+      "memory_peak": 42,
+      "network_peak": 27,
+      "candidate": "Smaller Linux web pool, retaining member count and failover layout",
+      "storage_io_reviewed": true,
+      "availability_replay_passed": true
+    },
+    "analytics-ec2": {
+      "coverage": "Analytics batch worker pool",
+      "days": 30,
+      "cpu_p95": 85,
+      "memory_p95": 77,
+      "network_p95": 52,
+      "cpu_peak": 96,
+      "memory_peak": 89,
+      "network_peak": 68
+    }
+  }
+}

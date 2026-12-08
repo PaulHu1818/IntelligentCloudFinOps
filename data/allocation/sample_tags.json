@@ -1,0 +1,28 @@
+{
+  "source": "Simulated resource tag inventory",
+  "profiles": {
+    "development": {"Department":"Development", "Project":"Developer tooling", "Environment":"Development", "Owner":"Platform", "CostCenter":"CC1001"},
+    "shop": {"Department":"E-commerce", "Project":"Online store", "Environment":"Production", "Owner":"Commerce", "CostCenter":"CC1002"},
+    "analytics": {"Department":"Analytics", "Project":"Data platform", "Environment":"Production", "Owner":"Data", "CostCenter":"CC1003"},
+    "support": {"Department":"Customer Services", "Project":"Support portal", "Environment":"Production", "Owner":"Support", "CostCenter":"CC1004"},
+    "operations": {"Department":"IT Operations", "Project":"Cloud operations", "Environment":"Shared", "Owner":"SRE", "CostCenter":"CC1005"}
+  },
+  "resources": {
+    "dev-ec2": {"profile":"development"},
+    "dev-s3": {},
+    "shop-ec2": {"profile":"shop"},
+    "shop-rds": {"profile":"shop"},
+    "shop-s3": {"profile":"shop"},
+    "shop-elb": {"profile":"shop"},
+    "shop-elb-usage": {"profile":"shop", "omit":["Environment"]},
+    "analytics-ec2": {"profile":"analytics"},
+    "analytics-s3": {"profile":"analytics"},
+    "analytics-athena": {"profile":"analytics"},
+    "support-lambda": {"profile":"support"},
+    "support-lambda-runtime": {"profile":"support"},
+    "support-dynamodb": {"profile":"support", "omit":["Project","Owner","CostCenter"]},
+    "support-s3": {"profile":"support"},
+    "ops-cloudwatch": {"profile":"operations"},
+    "ops-backup": {"profile":"operations"}
+  }
+}
