@@ -1,0 +1,17 @@
+{
+  "us-east-1": {
+    "t3.micro": "0.0100", "m5.large": "0.096", "c5.large": "0.085",
+    "s3-storage": "0.023", "lambda-request": "0.00000020", "lambda-duration": "0.0000166667",
+    "ddb-read": "0.000000125", "ddb-write": "0.000000625", "db.t3.medium": "0.075"
+  },
+  "us-west-2": {
+    "t3.micro": "0.0110", "m5.large": "0.100", "c5.large": "0.089",
+    "s3-storage": "0.024", "lambda-request": "0.00000020", "lambda-duration": "0.0000166667",
+    "ddb-read": "0.000000135", "ddb-write": "0.000000675", "db.t3.medium": "0.082"
+  },
+  "ca-central-1": {
+    "t3.micro": "0.0120", "m5.large": "0.110", "c5.large": "0.098",
+    "s3-storage": "0.026", "lambda-request": "0.00000022", "lambda-duration": "0.000018",
+    "ddb-read": "0.000000150", "ddb-write": "0.000000750", "db.t3.medium": "0.090"
+  }
+}

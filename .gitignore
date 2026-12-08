@@ -7,4 +7,5 @@ __pycache__/
 .aws/
 .streamlit/secrets.toml
 data/pricing/retrieved/
+data/local/
 reports/local/
