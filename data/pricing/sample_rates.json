@@ -1,0 +1,6 @@
+[
+  {"service": "EC2", "configuration": "t3.micro, Linux, shared tenancy", "unit": "Hrs", "rates": {"us-east-1": "0.0100", "us-west-2": "0.0110", "ca-central-1": "0.0120"}, "assumptions": "Instance compute only. Excludes EBS, network and surplus CPU credits."},
+  {"service": "Lambda", "configuration": "Standard invocation requests", "unit": "Requests", "rates": {"us-east-1": "0.00000020", "us-west-2": "0.00000020", "ca-central-1": "0.00000022"}, "assumptions": "Per request. Excludes free tier, duration and provisioned concurrency."},
+  {"service": "S3", "configuration": "Standard storage, sample base tier", "unit": "GB-Mo", "rates": {"us-east-1": "0.023", "us-west-2": "0.024", "ca-central-1": "0.026"}, "assumptions": "Storage only. Excludes requests, transfer and tier discounts."},
+  {"service": "RDS", "configuration": "db.t3.medium, PostgreSQL, Single-AZ", "unit": "Hrs", "rates": {"us-east-1": "0.075", "us-west-2": "0.082", "ca-central-1": "0.090"}, "assumptions": "Database compute only. Excludes storage, I/O, backups and transfer."}
+]

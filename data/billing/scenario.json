@@ -1,0 +1,22 @@
+{
+  "currency": "USD",
+  "monthly_growth_percent": 5,
+  "lines": [
+    ["dev-ec2", "Development", "EC2", "us-east-1", "Linux development pool", "instance-hours", 3000, "0.18"],
+    ["dev-s3", "Development", "S3", "us-east-1", "Standard artifacts", "GB-month", 1700, "0.024"],
+    ["shop-ec2", "E-commerce", "EC2", "us-east-1", "Production Linux web pool", "instance-hours", 6500, "0.20"],
+    ["shop-rds", "E-commerce", "RDS", "us-east-1", "PostgreSQL instance fleet", "instance-hours", 1440, "0.44"],
+    ["shop-s3", "E-commerce", "S3", "us-west-2", "Standard product media", "GB-month", 5000, "0.024"],
+    ["shop-elb", "E-commerce", "ELB", "us-east-1", "Application load balancer fleet", "load balancer-hours", 720, "0.027"],
+    ["shop-elb-usage", "E-commerce", "ELB", "us-east-1", "Application load balancer capacity", "LCU-hours", 5500, "0.009"],
+    ["analytics-ec2", "Analytics", "EC2", "us-west-2", "Linux batch worker pool", "instance-hours", 3600, "0.22"],
+    ["analytics-s3", "Analytics", "S3", "us-west-2", "Standard analytics lake", "GB-month", 6700, "0.024"],
+    ["analytics-athena", "Analytics", "Athena", "us-west-2", "On-demand SQL scans", "TB scanned", 53, "5.20"],
+    ["support-lambda", "Customer Services", "Lambda", "ca-central-1", "Support API requests", "million requests", 150, "0.22"],
+    ["support-lambda-runtime", "Customer Services", "Lambda", "ca-central-1", "Support API execution", "GB-seconds", 4500000, "0.000018"],
+    ["support-dynamodb", "Customer Services", "DynamoDB", "ca-central-1", "On-demand support writes", "million writes", 115, "0.70"],
+    ["support-s3", "Customer Services", "S3", "ca-central-1", "Standard support exports", "GB-month", 1600, "0.026"],
+    ["ops-cloudwatch", "IT Operations", "CloudWatch", "us-east-1", "Log ingestion", "GB ingested", 600, "0.50"],
+    ["ops-backup", "IT Operations", "AWS Backup", "us-east-1", "Warm backup storage", "GB-month", 4700, "0.052"]
+  ]
+}
