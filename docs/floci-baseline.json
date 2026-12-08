@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-12-07T23:32:58-05:00",
+  "endpoint": "http://localhost:4566",
+  "region": "us-east-1",
+  "cost_window": {
+    "start": "2026-06-01",
+    "end_exclusive": "2026-12-01"
+  },
+  "operations": [
+    {
+      "service": "pricing",
+      "operation": "get_products",
+      "status": "Available",
+      "detail": "The operation returned records.",
+      "record_count": 3,
+      "http_status": 200
+    },
+    {
+      "service": "ce",
+      "operation": "get_cost_and_usage",
+      "status": "No meaningful data",
+      "detail": "The operation returned no usable records.",
+      "record_count": 0,
+      "http_status": 200,
+      "daily_periods_returned": 183,
+      "groups_returned": 6588,
+      "nonzero_groups": 183,
+      "unrounded_total_usd": "6.771E-7"
+    },
+    {
+      "service": "budgets",
+      "operation": "describe_budgets",
+      "status": "No meaningful data",
+      "detail": "The operation returned no usable records.",
+      "record_count": 0,
+      "http_status": 200
+    },
+    {
+      "service": "ec2",
+      "operation": "describe_instances",
+      "status": "No meaningful data",
+      "detail": "The operation returned no usable records.",
+      "record_count": 0,
+      "http_status": 200
+    },
+    {
+      "service": "s3",
+      "operation": "list_buckets",
+      "status": "Available",
+      "detail": "The operation returned records.",
+      "record_count": 8,
+      "http_status": 200
+    },
+    {
+      "service": "cloudwatch",
+      "operation": "list_metrics",
+      "status": "No meaningful data",
+      "detail": "The operation returned no usable records.",
+      "record_count": 0,
+      "http_status": 200
+    }
+  ]
+}

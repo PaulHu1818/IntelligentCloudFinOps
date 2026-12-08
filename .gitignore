@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+.aws/
+.streamlit/secrets.toml
+data/pricing/retrieved/
+reports/local/
