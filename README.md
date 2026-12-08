@@ -1,6 +1,6 @@
 # Intelligent Cloud FinOps Platform
 
-The Sheridan Cloud Economics dashboard covers historical spending and pricing, hypothetical infrastructure and workload estimates, optimization and reporting, departmental budgets, utilization, and cost allocation.
+The Sheridan Cloud Economics dashboard covers all 13 project modules across 14 pages, including historical spending, hypothetical infrastructure, budget and allocation analysis, optimization, and management reports.
 
 ## Run on Windows
 
@@ -68,5 +68,15 @@ Savings are potential, and selected recommendations do not change billing or inf
 4. In **Cost Allocation**, group November by each tag dimension. Verify the billed total is **$5,890.56** for each view. Project unallocated is **$151.68**, including **$51.06** from an entirely untagged scope. Filter for incomplete and untagged resources, then reconcile both CSV exports.
 
 Budget edits are local to `data/local/budgets.sqlite3` and apply to the selected department and month. [Phase 4 sources, formulas and limitations](docs/architecture.md#enterprise-finops)
+
+## Verify Phase 5
+
+1. In **Scaling Analysis**, keep the default `us-east-1` m5.large inputs. The 730-hour fixed fleet costs **$586.86/month** and the scaled fleet costs **$247.02/month**, a **$339.84** conditional difference. Verify the scaled peak is **8** and weighted average is **3.15**. Lower the maximum to 5 and inspect the warning. Enter an invalid demand-hour total and check that the estimate is withheld.
+2. In **Storage & Backup**, verify the five S3 cohorts total **$34.86/month** in Standard and **$17.25/month** under the lowest eligible classes. Compare GET, retrieval, size-floor, minimum-duration and transition charges. In AWS Backup Retention, verify **$31.20/month** becomes **$22.88/month** in the sample. Enable legal hold and confirm savings drop to zero.
+3. Use **Cost Optimizer** and **Reports** to confirm the separate November portfolio still shows **$5,890.56** historical spend, **$899.62** combined monthly potential, and **$4,990.94** projected. Download the management CSV and PDF. Both modeled targets are met with the default selection.
+
+The Phase 5 figures above use the verified catalog and assumptions. The scaling and storage pages reference the relevant November recommendations. Their hypothetical outputs are outside the selected optimization portfolio.
+
+[Final demonstration and manual acceptance](docs/final_demonstration.md) · [Submission checklist](docs/final_submission_checklist.md)
 
 [Architecture and pricing assumptions](docs/architecture.md) · [Floci diagnostic results](docs/floci_compatibility.md) · [Requirements matrix](docs/requirements_matrix.md) · [Development plan](docs/development_plan.md)

@@ -19,7 +19,7 @@ from services.pricing import API_SOURCE
 PERIOD = str(MONTH)
 HISTORY = f"{DEMO_START:%Y-%m} through {PERIOD}"
 ASSUMPTIONS = (
-    "Historical simulated billing uses the full company fixture. Phase 2 infrastructure estimates are separate.",
+    "Historical simulated billing uses the full company fixture. Infrastructure, Scaling, and Storage What-If estimates are separate.",
     "Projected spending and annualized figures repeat the modeled November month. They are hypothetical and do not forecast growth.",
     "Selected actions require implementation approval, performance and recovery validation, and measured follow-up.",
     "Illustrative discounts and storage rates can differ from actual AWS charges. Floci snapshot pricing is reference only.",

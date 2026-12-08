@@ -47,3 +47,15 @@ The [estimate rate assumptions](../data/pricing/estimate_rates.json) cover catal
 | Resource Groups Tagging API `GetResources` | HTTP 200, six mappings in the configured region, zero matches to synthetic billed IDs | Use the sample tag inventory for the synthetic bill. Exact billed ARNs may use matching emulator tags. |
 
 Floci discovery is read-only and scoped to configured settings. The grouped Cost Explorer response has no resource ARN or usable company department join when emulator billing is selected. [Budgets API](https://docs.aws.amazon.com/boto3/latest/reference/services/budgets/client/describe_budgets.html) · [EC2 CloudWatch metrics](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html) · [Tagging API](https://docs.aws.amazon.com/boto3/latest/reference/services/resourcegroupstaggingapi/client/get_resources.html)
+
+## Phase 5 read-only probes
+
+| Operation | Observed in `us-east-1` | Model behavior |
+| --- | --- | --- |
+| Pricing `GetProducts` for EC2 | Matching m5.large Linux shared compute at $0.096/hour | Use retrieved pricing for the default fleet |
+| Pricing `GetProducts` for AWSELB | `Invalid ServiceCode: AWSELB` | Use illustrative hourly ALB and LCU prices |
+| Pricing `GetProducts` for S3 | HTTP 200, one Standard storage offer | Price Standard from Floci and use assumed rates for alternate classes and request charges |
+| Auto Scaling `DescribeAutoScalingGroups` and ELBv2 `DescribeLoadBalancers` | HTTP 200, both empty | Use hypothetical fleet bounds and ALB traffic |
+| AWS Backup `ListBackupVaults` | HTTP 200, no vaults | Use the synthetic warm retention example |
+
+All probes reused the existing endpoint. The scaling and storage pages can run on the same fallback catalog assumptions offline.

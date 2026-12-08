@@ -6,7 +6,7 @@
 | 2. Infrastructure and cost modeling | Infrastructure Builder, Cost Estimator, Pricing Comparison and Workload Simulator | Completed. SQLite scenario lifecycle, shared five-service cost engine, three EC2 pricing models and three editable demand presets |
 | 3. Optimization and reporting | Rule-based Cost Optimizer and management reporting | Completed. Eight evidence-backed recommendations, overlap handling, separate targets, and reconciled CSV and PDF reports |
 | 4. Enterprise FinOps management | Budget Management, Resource Utilization and Cost Allocation | Completed. Five monthly departmental budgets, utilization and rightsizing review, and reconciliation across three tag dimensions |
-| 5. Scaling, storage and final integration | Scaling Analysis, Storage and Backup, final test cycle, documentation and presentation | Compare fixed and auto-scaled cost and two storage cases. Complete the traceability matrix, screenshots, management report and live scenario |
+| 5. Scaling, storage and final integration | Scaling Analysis, Storage and Backup, final test cycle and submission preparation | Completed locally. 14 pages, 104 tests, reconciled downloads, screenshots, demonstration guide and submission checklist |
 
 ## Phase 1 acceptance
 
@@ -34,4 +34,9 @@
 - The November budget and allocation downloads reconciled to $5,890.56 in the local browser. The utilization review corroborated the existing $324.98 rightsizing estimate and withheld an estimate for the high-CPU Analytics pool.
 - See [manual verification](../README.md#verify-phase-4) and [Floci compatibility](floci_compatibility.md#phase-4-read-only-probes).
 
-Phase 5 requires explicit approval. Infrastructure scaling analysis and storage lifecycle and backup optimization remain scheduled for that phase.
+## Phase 5 acceptance
+
+- All 104 automated tests passed, covering the 730-hour scaling schedule, demand caps, ALB cost, lifecycle eligibility and charges, backup safeguards, unrounded calculations, portfolio persistence, and Phases 1–4 regression.
+- A local Chrome session opened all 14 pages, checked invalid hours, capped fleet capacity and legal-hold behavior, captured 13 screenshots of major views and reconciled actual CSV and PDF downloads.
+- The November baseline is $5,890.56. All-selected combined potential savings are $899.62/month, producing a hypothetical $4,990.94 projection. The $5,000 management and $7,000 departmental scopes remain separate.
+- See [final demonstration](final_demonstration.md) and [submission checklist](final_submission_checklist.md). Publication and final submission require explicit approval.
