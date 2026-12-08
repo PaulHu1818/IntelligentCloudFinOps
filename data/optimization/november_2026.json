@@ -1,0 +1,52 @@
+{
+  "month": "2026-11",
+  "source": "Simulated November 2026 operating evidence",
+  "resources": {
+    "dev-ec2": {
+      "idle": {
+        "days": 30, "idle_hours": 750, "cpu_p95": 3, "memory_p95": 14,
+        "network_p95_mbps": 1.2, "jobs_seen": 0, "dependency_review_clear": true
+      }
+    },
+    "shop-ec2": {
+      "rightsizing": {
+        "days": 30, "cpu_p95": 24, "memory_p95": 31, "network_p95_pct": 18,
+        "candidate_cpu_capacity_pct": 65, "candidate_memory_capacity_pct": 70,
+        "candidate_network_capacity_pct": 60, "peak_replay_passed": true,
+        "candidate_rate_usd": "0.16"
+      },
+      "commitment": {
+        "stable_months": 6, "stable_hours": 6000, "eligible": true, "expected_term_months": 12
+      },
+      "scaling": {
+        "days": 30, "peak_to_median": 3.2, "modeled_hours_avoided": 1500,
+        "minimum_instances": 3, "capacity_replay_passed": true
+      }
+    },
+    "analytics-s3": {
+      "storage_cleanup": {
+        "duplicate_gb_month": 1200, "checksum_verified": true,
+        "source_copy_retained": true, "retention_review_clear": true
+      }
+    },
+    "shop-s3": {
+      "storage_class": {
+        "eligible_gb_month": 3500, "object_count": 35000, "minimum_object_kib": 256,
+        "minimum_age_days": 120, "minimum_remaining_days": 90,
+        "retrieval_gb_month": 60, "get_requests_month": 600, "access_window_days": 90
+      }
+    },
+    "ops-backup": {
+      "backup": {
+        "warm_retention_days": 35, "proposed_days": 21, "required_days": 21,
+        "eligible_gb_month": 4000, "no_legal_hold": true, "restore_test_passed": true,
+        "retention_independent_chains": true
+      }
+    },
+    "support-dynamodb": {
+      "tags": {
+        "present": ["Department", "Environment"]
+      }
+    }
+  }
+}
