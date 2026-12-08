@@ -49,3 +49,9 @@ The EC2 comparison prices the same expected active hours under On-Demand and ill
 ### Workloads
 
 The [simulator](../services/workloads.py) starts with 2, 8, and 15 million e-commerce requests per month. It assigns one continuously modeled m5.large per 4 million site requests and one db.t3.medium per 10 million, rounding up and keeping one of each at idle. Storage starts at 200 GB and adds one GB per 200,000 requests, rounded up. It adds one Lambda invocation per ten site requests at 512 MB and 200 ms, one DynamoDB read unit per request, and one write unit per five requests, rounding fractional invocations and writes up. The three demand levels can be edited. Capacity ratios are illustrative, with no load or availability validation. The November 2026 company-wide baseline is derived from the historical billing fixture and shown separately from the five-service e-commerce estimate.
+
+## Optimization and reports
+
+[Optimization](../services/optimization.py) joins November's billing scopes to a separate month-specific synthetic evidence fixture. Rules emit a scoped finding and a formula for the eligible rate or quantity reduction. A second pass checks duplicate actions, scope identity and compatibility, applies a deterministic sequence, and recalculates savings against the adjusted cost. Decimal calculations retain precision through projection and threshold checks.
+
+[Reporting](../services/reporting.py) builds one view of historical totals, recommendations, and the selected projection for Streamlit and both exports. [ReportLab](../services/report_pdf.py) generates printable tables and explanations in memory, with pypdf used by tests. Actual Floci Pricing API results appear as a separate EC2 reference. The optimizer and reports read the historical data and the evidence fixture. The existing SQLite database continues to store only saved infrastructure scenarios. [Rules and worked example](optimization_and_reporting.md)

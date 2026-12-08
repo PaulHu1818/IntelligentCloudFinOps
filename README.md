@@ -1,6 +1,6 @@
 # Intelligent Cloud FinOps Platform
 
-The Sheridan Cloud Economics dashboard covers historical spending and pricing in Phase 1 and hypothetical infrastructure, pricing models and workloads in Phase 2.
+The Sheridan Cloud Economics dashboard covers historical spending and pricing, hypothetical infrastructure and workload estimates, and evidence-based optimization and management reporting.
 
 ## Run on Windows
 
@@ -50,5 +50,14 @@ Floci is optional for launching the dashboard. When a query fails or has no usab
 4. In **Workload Simulator**, compare the 2, 8 and 15 million monthly request presets. They require 1, 2 and 4 m5.large web instances and cost **$130.53**, **$203.92**, and **$402.71** per modeled month in the tested `us-east-1` catalog. Enter 4,000,001 for Low and check that capacity rounds up to two web instances.
 
 Saved configurations are local to `data/local/scenarios.sqlite3`. Estimates are recalculated from the available catalog when viewed. The estimator models specific configurations and billing components. It uses a 730-hour month, illustrative discounts, and a first-tier S3 estimate. See the architecture for exclusions, workload assumptions, and the interpretation of historical EC2 rates and daily S3 GB-month quantities.
+
+## Verify Phase 3
+
+1. In **Cost Explorer**, verify that November shows **$5,890.56** using the simulated data source. Open **Cost Optimizer** and verify the same baseline and eight ranked recommendations.
+2. Select only E-commerce EC2 rightsizing and commitment. Verify **$612.97** combined and **$5,277.59** projected monthly spending. Add the E-commerce scaling recommendation and verify it contributes zero because it overlaps on the same billed scope.
+3. Restore all selections. Verify **$1,271.60** before overlap, **$899.62** combined and **$4,990.94** projected. Target A requires **$883.59** at cent precision and Target B requires **$890.56**. Both display **Modeled met** with the default selection.
+4. Open **Reports** in the same session and download both management exports. Verify the historical total, selected potential savings, projected spending, separate targets, and creation date. Check that actual Floci snapshot pricing is in its own section. Return to **Cost Optimizer** to download the detailed recommendation CSV.
+
+Savings are potential, and selected recommendations do not change billing or infrastructure. The [optimization and reporting guide](docs/optimization_and_reporting.md) describes evidence, formulas, conflict handling and the worked example.
 
 [Architecture and pricing assumptions](docs/architecture.md) · [Floci diagnostic results](docs/floci_compatibility.md) · [Requirements matrix](docs/requirements_matrix.md) · [Development plan](docs/development_plan.md)

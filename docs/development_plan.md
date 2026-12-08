@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 1. Core data and cost visibility | Compatibility probes, pricing, cost and Home dashboards, simulated billing, CSV export | Unit tests and dashboard smoke tests pass, Boto3 probes recorded, Streamlit starts locally |
 | 2. Infrastructure and cost modeling | Infrastructure Builder, Cost Estimator, Pricing Comparison and Workload Simulator | Completed. SQLite scenario lifecycle, shared five-service cost engine, three EC2 pricing models and three editable demand presets |
-| 3. Optimization and reporting | Rule-based Cost Optimizer and management reporting | Verify recommendation rules, savings and ranking. Reconcile downloadable management totals and their source |
+| 3. Optimization and reporting | Rule-based Cost Optimizer and management reporting | Completed. Eight evidence-backed recommendations, overlap handling, separate targets, and reconciled CSV and PDF reports |
 | 4. Enterprise FinOps management | Budget Management, Resource Utilization and Cost Allocation | Monitor three or more budgets, evaluate rightsizing with supporting utilization evidence, reconcile tag-based allocations |
 | 5. Scaling, storage and final integration | Scaling Analysis, Storage and Backup, final test cycle, documentation and presentation | Compare fixed and auto-scaled cost and two storage cases. Complete the traceability matrix, screenshots, management report and live scenario |
 
@@ -21,4 +21,11 @@
 - The Phase 1 billing fixture continues to show a November 2026 simulated baseline of $5,890.56. The [architecture](architecture.md) explains how historical EC2 rates and S3 allocation units relate to Phase 2 calculations.
 - The [manual acceptance steps](../README.md#verify-phase-2) cover the scenario editor, source and period labels, configuration comparisons and the cost of committing below the break-even point.
 
-Phase 3 requires explicit approval. It will add recommendations and management reporting. Optimization rules, overlap handling and evidence for the final savings target are future work.
+## Phase 3 acceptance
+
+- The automated suite passed 60 tests, including savings formulas and bounds, evidence guards, duplicate and overlap cases, the two target thresholds, PDF and CSV consistency, and the integrated Streamlit selection.
+- Eight recommendations produce $1,271.60 in standalone estimates and $899.62 in combined monthly potential savings when all are selected. The hypothetical projection is $4,990.94. Both financial targets are met in that modeled scenario.
+- The browser acceptance check opened all nine pages, exercised a narrowed portfolio and an overlapping action, and reconciled the downloaded recommendation CSV and management CSV and PDF. The five-page management PDF was rendered and inspected. The saved scenario database checksum matched its pre-Phase 3 value.
+- The [manual walkthrough](../README.md#verify-phase-3) covers the baseline, overlap, both targets, and report reconciliation. The [technical guide](optimization_and_reporting.md) records formulas, provenance, limitations and the worked example.
+
+Phase 4 requires manual acceptance and explicit approval. Departmental budget management, utilization dashboards, and tag-based cost allocation remain scheduled for that phase.

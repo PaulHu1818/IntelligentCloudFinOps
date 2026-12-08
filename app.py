@@ -8,6 +8,7 @@ import streamlit as st
 
 from config import DEMO_END, DEMO_START, REGIONS, SERVICES, FlociSettings
 from modeling_ui import modeling_page
+from optimization_ui import optimization_page
 from services.billing import (
     RETRIEVED,
     SIMULATED,
@@ -241,13 +242,16 @@ def main() -> None:
     st.sidebar.header("Cloud FinOps")
     page = st.sidebar.radio("Dashboard", (
         "Home", "Pricing Explorer", "Cost Explorer", "Infrastructure Builder", "Cost Estimator",
-        "Pricing Model Comparison", "Workload Simulator",
+        "Pricing Model Comparison", "Workload Simulator", "Cost Optimizer", "Reports",
     ))
     if st.sidebar.button("Refresh source data"):
         load_billing.clear()
         load_pricing.clear()
     if page == "Pricing Explorer":
         pricing_explorer(config, error)
+        return
+    if page in {"Cost Optimizer", "Reports"}:
+        optimization_page(page, lambda service, region: load_pricing(config, error, service, region))
         return
     if page not in {"Home", "Cost Explorer"}:
         modeling_page(page, lambda service, region: load_pricing(config, error, service, region, True))
