@@ -149,6 +149,10 @@ def usd(value: Decimal) -> Decimal:
     return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
+def unit_cost(quantity: Decimal | int, rate: Decimal) -> Decimal:
+    return quantity * rate
+
+
 @cache
 def assumed_rates() -> dict:
     return json.loads((ROOT / "data/pricing/estimate_rates.json").read_text(encoding="utf-8"))
@@ -161,7 +165,9 @@ class Rate:
     detail: str
 
 
-def component_rate(component: Component, region: str, result: ApiResult, quantity: Decimal) -> Rate:
+def component_rate(
+    component: Component, region: str, result: ApiResult, quantity: Decimal, *, assumption: Rate | None = None,
+) -> Rate:
     matches = []
     if result.status == AVAILABLE:
         for row in result.data:
@@ -185,6 +191,8 @@ def component_rate(component: Component, region: str, result: ApiResult, quantit
         reason = "No unique matching USD On-Demand configuration, unit and covering tier in Floci."
     else:
         reason = f"{result.status}. {result.detail}"
+    if assumption is not None:
+        return Rate(assumption.amount, assumption.source, f"{reason} {assumption.detail}")
     return Rate(Decimal(assumed_rates()[region][component.key]), ASSUMED, reason)
 
 
@@ -198,7 +206,7 @@ class Charge:
 
     @property
     def monthly(self) -> Decimal:
-        return usd(self.quantity * self.rate.amount)
+        return usd(unit_cost(self.quantity, self.rate.amount))
 
     @property
     def annual(self) -> Decimal:

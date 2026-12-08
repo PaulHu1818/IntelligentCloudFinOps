@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 REGIONS = ("us-east-1", "us-west-2", "ca-central-1")
 SERVICES = {"EC2": "AmazonEC2", "Lambda": "AWSLambda", "S3": "AmazonS3", "RDS": "AmazonRDS"}
-ESTIMATE_SERVICE_CODES = {**SERVICES, "DynamoDB": "AmazonDynamoDB"}
+ESTIMATE_SERVICE_CODES = {**SERVICES, "DynamoDB": "AmazonDynamoDB", "ELB": "AWSELB"}
 DEMO_START = date(2026, 6, 1)
 DEMO_END = date(2026, 12, 1)
 DEMO_MONTHLY_BUDGET_USD = 5000

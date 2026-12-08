@@ -1,0 +1,19 @@
+{
+  "source": "Synthetic lifecycle and warm-backup What-If cohorts",
+  "objects": [
+    {"name":"Application files","gb":200,"objects":12000,"age":45,"remaining":365,"gets":800000,"retrieved_gb":500,"access":"Frequent"},
+    {"name":"Current reports","gb":100,"objects":16000,"age":12,"remaining":60,"gets":100000,"retrieved_gb":85,"access":"Frequent"},
+    {"name":"Historical reports","gb":500,"objects":5000,"age":180,"remaining":270,"gets":3000,"retrieved_gb":20,"access":"Infrequent"},
+    {"name":"Old logs","gb":300,"objects":10000,"age":150,"remaining":365,"gets":1500,"retrieved_gb":4,"access":"Rare"},
+    {"name":"Database backups","gb":400,"objects":120,"age":60,"remaining":75,"gets":600,"retrieved_gb":100,"access":"Periodic"}
+  ],
+  "warm_backup": {
+    "name":"Sample warm recovery-point cohort",
+    "volume":600,
+    "eligible":400,
+    "current_days":35,
+    "proposed_days":21,
+    "required_days":21,
+    "rate":"0.052"
+  }
+}
