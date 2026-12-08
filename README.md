@@ -1,6 +1,6 @@
 # Intelligent Cloud FinOps Platform
 
-Phase 1 provides a Streamlit Home dashboard, Pricing Explorer, and Cost Explorer for the Sheridan Cloud Economics term project.
+The Sheridan Cloud Economics dashboard covers historical spending and pricing in Phase 1 and hypothetical infrastructure, pricing models and workloads in Phase 2.
 
 ## Run on Windows
 
@@ -41,5 +41,14 @@ Floci is optional for launching the dashboard. When a query fails or has no usab
 1. On **Home**, check the data source and June–November 2026 reporting window. The simulated November spending is **$5,890.56** and EC2 is the largest service cost. The service and department charts use the same November records.
 2. In **Pricing Explorer**, select EC2 and `us-east-1`. On the tested emulator this returns three rates. Select RDS or switch EC2 to `ca-central-1` to verify the assumed-rate label and explanation. Download the pricing CSV and inspect its source, region, unit, and model columns. Save a retrieved snapshot with **Save retrieved prices**.
 3. In **Cost Explorer**, compare November and October. On the simulated data the totals are **$5,890.56** and **$5,654.89**, with a **$235.67** increase. Change the reporting month and check that the daily, service, and region views follow it. Download the selected month or all six months and sum `cost_usd` to reconcile the figures.
+
+## Verify Phase 2
+
+1. In **Infrastructure Builder**, choose **New scenario**, enter a name, and load the **Medium workload example** or add resources individually. For each resource, set a region, configuration, and applicable usage, then apply the resource change. Save, reopen, and duplicate the scenario. Change the copy to three EC2 instances and confirm the original still has two.
+2. In **Cost Estimator**, select the original and compare it with the copy. The Medium example in `us-east-1` is **$203.92/month** and **$2,447.04/year** with the tested catalog. One additional m5.large at 730 hours adds **$70.08/month**. Check the per-line rate, source, billing unit, configuration, Region, and exclusions. The November simulated company baseline is shown separately.
+3. In **Pricing Model Comparison**, select five `t3.micro` instances in `us-east-1` at 730 hours each. With the tested Floci rate, monthly results are **$37.96 On-Demand**, **$26.57 illustrative commitment**, and **$15.18 illustrative Spot**. Set hours to 100 to see when the modeled commitment costs more than On-Demand. Review the Spot interruption conditions.
+4. In **Workload Simulator**, compare the 2, 8 and 15 million monthly request presets. They require 1, 2 and 4 m5.large web instances and cost **$130.53**, **$203.92**, and **$402.71** per modeled month in the tested `us-east-1` catalog. Enter 4,000,001 for Low and check that capacity rounds up to two web instances.
+
+Saved configurations are local to `data/local/scenarios.sqlite3`. Estimates are recalculated from the available catalog when viewed. The estimator models specific configurations and billing components. It uses a 730-hour month, illustrative discounts, and a first-tier S3 estimate. See the architecture for exclusions, workload assumptions, and the interpretation of historical EC2 rates and daily S3 GB-month quantities.
 
 [Architecture and pricing assumptions](docs/architecture.md) · [Floci diagnostic results](docs/floci_compatibility.md) · [Requirements matrix](docs/requirements_matrix.md) · [Development plan](docs/development_plan.md)

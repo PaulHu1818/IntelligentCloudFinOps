@@ -1,4 +1,4 @@
-"""Streamlit entry point for Phase 1."""
+"""Streamlit entry point for cloud spending and infrastructure modeling."""
 
 from decimal import Decimal
 
@@ -7,6 +7,7 @@ import plotly.express as px
 import streamlit as st
 
 from config import DEMO_END, DEMO_START, REGIONS, SERVICES, FlociSettings
+from modeling_ui import modeling_page
 from services.billing import (
     RETRIEVED,
     SIMULATED,
@@ -45,8 +46,8 @@ def load_billing(config: FlociSettings | None, error: str):
 
 
 @st.cache_data(ttl=60, show_spinner=False)
-def load_pricing(config: FlociSettings | None, error: str, service: str, region: str):
-    return fetch_prices(config, service, region) if config else ApiResult(ERROR, error)
+def load_pricing(config: FlociSettings | None, error: str, service: str, region: str, include_attributes=False):
+    return fetch_prices(config, service, region, include_attributes=include_attributes) if config else ApiResult(ERROR, error)
 
 
 def money(cents: int) -> str:
@@ -179,6 +180,7 @@ def cost_explorer(rows: pd.DataFrame, source: str, reason: str) -> None:
     if source == SIMULATED:
         with st.expander("Usage behind simulated charges"):
             st.caption("Quantities are grouped by resource and usage unit. Rates are scenario assumptions.")
+            st.caption("Daily S3 GB-month quantities are shares of the monthly storage charge, not daily stored GB.")
             usage = period.assign(usage_quantity=period["usage_quantity"].map(Decimal))
             fields = ["service", "region", "configuration", "usage_unit", "rate_usd"]
             summary = usage.groupby(fields, as_index=False)["usage_quantity"].sum()
@@ -237,12 +239,18 @@ def main() -> None:
     st.set_page_config(page_title="Cloud FinOps", page_icon=":material/monitoring:", layout="wide")
     config, error = settings()
     st.sidebar.header("Cloud FinOps")
-    page = st.sidebar.radio("Dashboard", ("Home", "Pricing Explorer", "Cost Explorer"))
+    page = st.sidebar.radio("Dashboard", (
+        "Home", "Pricing Explorer", "Cost Explorer", "Infrastructure Builder", "Cost Estimator",
+        "Pricing Model Comparison", "Workload Simulator",
+    ))
     if st.sidebar.button("Refresh source data"):
         load_billing.clear()
         load_pricing.clear()
     if page == "Pricing Explorer":
         pricing_explorer(config, error)
+        return
+    if page not in {"Home", "Cost Explorer"}:
+        modeling_page(page, lambda service, region: load_pricing(config, error, service, region, True))
         return
     with st.spinner("Checking the Floci Cost Explorer API"):
         rows, source, reason = load_billing(config, error)

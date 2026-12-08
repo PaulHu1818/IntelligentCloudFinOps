@@ -22,3 +22,17 @@ The diagnostic reports available records, successful empty responses, explicit u
 ```
 
 With no `--demo-window`, the script probes the seven days before the current Toronto calendar date. `--output` is optional.
+
+## Phase 2 price component checks
+
+On December 8, 2026, read-only Pricing requests against the same local emulator verified the following `us-east-1` snapshot coverage. The estimator looks for a matching component in the selected region.
+
+| Service | Observed response | Estimator behavior |
+| --- | --- | --- |
+| EC2 | Three Linux shared-tenancy offers with USD hourly rates | Uses $0.0104 for `t3.micro`, $0.096 for `m5.large` and $0.085 for `c5.large` |
+| S3 | One Standard storage dimension from 0 through the 51,200 GB-month tier ceiling | Uses $0.023 per GB-month within the supported tier |
+| Lambda | One standard requests offer | Uses $0.0000002 per request and a documented duration assumption |
+| DynamoDB | `Invalid ServiceCode: AmazonDynamoDB` | Uses assumed read and write request unit rates |
+| RDS | `Invalid ServiceCode: AmazonRDS` | Uses the assumed PostgreSQL instance rate |
+
+The [estimate rate assumptions](../data/pricing/estimate_rates.json) cover catalog gaps in the three selectable regions. The tested catalog supplied On-Demand rates. The pricing comparison models commitment and Spot separately using documented assumptions.
