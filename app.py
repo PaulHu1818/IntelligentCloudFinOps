@@ -7,6 +7,7 @@ import plotly.express as px
 import streamlit as st
 
 from config import DEMO_END, DEMO_START, REGIONS, SERVICES, FlociSettings
+from management_ui import PAGES as MANAGEMENT_PAGES, management_page, management_source
 from modeling_ui import modeling_page
 from optimization_ui import optimization_page
 from services.billing import (
@@ -242,16 +243,24 @@ def main() -> None:
     st.sidebar.header("Cloud FinOps")
     page = st.sidebar.radio("Dashboard", (
         "Home", "Pricing Explorer", "Cost Explorer", "Infrastructure Builder", "Cost Estimator",
-        "Pricing Model Comparison", "Workload Simulator", "Cost Optimizer", "Reports",
+        "Pricing Model Comparison", "Workload Simulator", "Cost Optimizer", "Reports", *MANAGEMENT_PAGES,
     ))
     if st.sidebar.button("Refresh source data"):
         load_billing.clear()
         load_pricing.clear()
+        management_source.clear()
     if page == "Pricing Explorer":
         pricing_explorer(config, error)
         return
     if page in {"Cost Optimizer", "Reports"}:
         optimization_page(page, lambda service, region: load_pricing(config, error, service, region))
+        return
+    if page in MANAGEMENT_PAGES:
+        if page == "Resource Utilization":
+            management_page(page, config, error)
+        else:
+            rows, source, _ = load_billing(config, error)
+            management_page(page, config, error, rows, source, MONTHS)
         return
     if page not in {"Home", "Cost Explorer"}:
         modeling_page(page, lambda service, region: load_pricing(config, error, service, region, True))

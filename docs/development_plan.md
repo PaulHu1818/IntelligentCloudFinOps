@@ -5,7 +5,7 @@
 | 1. Core data and cost visibility | Compatibility probes, pricing, cost and Home dashboards, simulated billing, CSV export | Unit tests and dashboard smoke tests pass, Boto3 probes recorded, Streamlit starts locally |
 | 2. Infrastructure and cost modeling | Infrastructure Builder, Cost Estimator, Pricing Comparison and Workload Simulator | Completed. SQLite scenario lifecycle, shared five-service cost engine, three EC2 pricing models and three editable demand presets |
 | 3. Optimization and reporting | Rule-based Cost Optimizer and management reporting | Completed. Eight evidence-backed recommendations, overlap handling, separate targets, and reconciled CSV and PDF reports |
-| 4. Enterprise FinOps management | Budget Management, Resource Utilization and Cost Allocation | Monitor three or more budgets, evaluate rightsizing with supporting utilization evidence, reconcile tag-based allocations |
+| 4. Enterprise FinOps management | Budget Management, Resource Utilization and Cost Allocation | Completed. Five monthly departmental budgets, utilization and rightsizing review, and reconciliation across three tag dimensions |
 | 5. Scaling, storage and final integration | Scaling Analysis, Storage and Backup, final test cycle, documentation and presentation | Compare fixed and auto-scaled cost and two storage cases. Complete the traceability matrix, screenshots, management report and live scenario |
 
 ## Phase 1 acceptance
@@ -28,4 +28,10 @@
 - The browser acceptance check opened all nine pages, exercised a narrowed portfolio and an overlapping action, and reconciled the downloaded recommendation CSV and management CSV and PDF. The five-page management PDF was rendered and inspected. The saved scenario database checksum matched its pre-Phase 3 value.
 - The [manual walkthrough](../README.md#verify-phase-3) covers the baseline, overlap, both targets, and report reconciliation. The [technical guide](optimization_and_reporting.md) records formulas, provenance, limitations and the worked example.
 
-Phase 4 requires manual acceptance and explicit approval. Departmental budget management, utilization dashboards, and tag-based cost allocation remain scheduled for that phase.
+## Phase 4 acceptance
+
+- The offline suite passed 82 tests, including future-month budget persistence, threshold boundaries, peak-safety checks, and per-dimension allocation. The historical company baseline and the Phase 3 projected savings retain their original values.
+- The November budget and allocation downloads reconciled to $5,890.56 in the local browser. The utilization review corroborated the existing $324.98 rightsizing estimate and withheld an estimate for the high-CPU Analytics pool.
+- See [manual verification](../README.md#verify-phase-4) and [Floci compatibility](floci_compatibility.md#phase-4-read-only-probes).
+
+Phase 5 requires explicit approval. Infrastructure scaling analysis and storage lifecycle and backup optimization remain scheduled for that phase.

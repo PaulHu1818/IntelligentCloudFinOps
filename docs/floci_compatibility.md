@@ -36,3 +36,14 @@ On December 8, 2026, read-only Pricing requests against the same local emulator 
 | RDS | `Invalid ServiceCode: AmazonRDS` | Uses the assumed PostgreSQL instance rate |
 
 The [estimate rate assumptions](../data/pricing/estimate_rates.json) cover catalog gaps in the three selectable regions. The tested catalog supplied On-Demand rates. The pricing comparison models commitment and Spot separately using documented assumptions.
+
+## Phase 4 read-only probes
+
+| Operation | Observed result | Dashboard behavior |
+| --- | --- | --- |
+| AWS Budgets `DescribeBudgets`, account `000000000000` | HTTP 200, zero budgets | Use the instructor's plans and local SQLite edits. The reader can recognize a unique monthly USD cost limit on a supported Department tag filter. |
+| CloudWatch `ListMetrics` for `AWS/EC2:CPUUtilization` and `CWAgent:mem_used_percent` | HTTP 200, zero matching descriptors for both | Use deterministic November utilization on the same synthetic scopes as the billing fixture. |
+| EC2 `DescribeTags` | HTTP 200, zero tags | Read-only compatibility check. |
+| Resource Groups Tagging API `GetResources` | HTTP 200, six mappings in the configured region, zero matches to synthetic billed IDs | Use the sample tag inventory for the synthetic bill. Exact billed ARNs may use matching emulator tags. |
+
+Floci discovery is read-only and scoped to configured settings. The grouped Cost Explorer response has no resource ARN or usable company department join when emulator billing is selected. [Budgets API](https://docs.aws.amazon.com/boto3/latest/reference/services/budgets/client/describe_budgets.html) · [EC2 CloudWatch metrics](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html) · [Tagging API](https://docs.aws.amazon.com/boto3/latest/reference/services/resourcegroupstaggingapi/client/get_resources.html)

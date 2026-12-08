@@ -14,9 +14,9 @@ The [instructor specification](../doc/Term%20Project.docx) governs the term proj
 | 6. Cloud Workload Simulator | Implemented using [demand sizing rules](../services/workloads.py). Editable Low, Medium and High scenarios, capacity metrics, cost chart and charge detail. | [Workload tests](../tests/test_workloads.py) and live scenario totals | Show the 2, 8 and 15 million request scenarios. Change Low to 4,000,001 and inspect capacity |
 | 7. Intelligent Cost Optimization Engine | Implemented in [optimization service](../services/optimization.py) and Cost Optimizer. Eight evidence-backed categories, scoped savings, priority, confidence, risks and interactive conflict-aware selection. | [Rule and finance tests](../tests/test_optimization.py), [dashboard checks](../tests/test_reporting.py) | Select overlapping EC2 actions and inspect the adjusted cost and exclusion |
 | 8. Cost Reporting and Visualization | Implemented in [management reporting](../services/reporting.py). Monthly and annual expenditure, trend, service, region and department breakdowns, demo budget, recommendations and projection, CSV and PDF. Later modules add operational inputs. | [Cross-format and dashboard tests](../tests/test_reporting.py) | Export both formats and reconcile November totals, two targets and separate Floci pricing |
-| 9. Cloud Budget Management | Planned for Phase 4. Test Budgets support, monitor at least three budgets, apply thresholds and warnings. | Verify remaining budget and 50%, 80%, 100% and above-budget cases | Show budget status by department and for the $5,000 scenario |
-| 10. Resource Utilization and Rightsizing Analysis | Planned for Phase 4. CPU, memory when available, peaks, sizing alternatives and estimated savings. | Verify low CPU alone is insufficient for a rightsizing decision | Show utilization evidence and investigate a smaller instance |
-| 11. Cost Allocation and Resource Tagging | Planned for Phase 4. Department, Project, Environment, Owner, CostCenter tags, missing-tag detection, allocation report. Phase 1 provides simulated department totals. | Check tag retrieval, missing tags and allocation reconciliation | Show project and environment costs and a resource with incomplete tags |
+| 9. Cloud Budget Management | Implemented. Five default departmental limits, local monthly edits, historical comparison, warning thresholds, and CSV. | [Threshold and persistence tests](../tests/test_management.py), [Floci probe](floci_compatibility.md#phase-4-read-only-probes) | Show Analytics $35.70 over budget and compare the $7,000 plan with the separate $5,000 scope |
+| 10. Resource Utilization and Rightsizing Analysis | Implemented. Deterministic CPU, memory and network samples, peaks, p95, candidate headroom and availability checks. Reuses the Phase 3 recommendation. | [Evidence and safety tests](../tests/test_management.py) | Compare the E-commerce candidate, Analytics high CPU and Development idle subset |
+| 11. Cost Allocation and Resource Tagging | Implemented. Five required tags, exact matching of billed scopes, explicit unallocated groups, and CSV exports. | [Reconciliation tests](../tests/test_management.py) and [tagging probe](floci_compatibility.md#phase-4-read-only-probes) | Reconcile department, project and environment to $5,890.56 and inspect untagged and incomplete scopes |
 | 12. Infrastructure Scaling and Auto Scaling Cost Analysis | Planned for Phase 5. Fixed count vs workload-dependent count, min/max, load balancer cost and savings. | Check scaling bounds, usage intervals and load balancer charges | Compare both designs for promotional traffic |
 | 13. Storage Lifecycle and Backup Cost Optimization | Planned for Phase 5. Age/access tiers, lifecycle simulation, backup retention and estimated savings. | Check storage rate, transition, retrieval and retention assumptions | Compare lifecycle and backup retention scenarios |
 | Home | Implemented in [app.py](../app.py). Latest month, six-month trend, top services, simulated departments, and source label. | [Dashboard test](../tests/test_dashboard.py); live launch and source checks passed | Open Home and identify the November spending and largest service |
@@ -32,28 +32,28 @@ The [instructor specification](../doc/Term%20Project.docx) governs the term proj
 | FR05 | Calculate monthly and annual infrastructure costs | Module 4, implemented and verified | Hand-check all five services and show monthly and annual totals |
 | FR06 | Compare at least two applicable pricing models | Module 5, implemented and verified | Reconcile On-Demand, illustrative commitment and Spot for the same EC2 workload |
 | FR07 | Simulate at least three workload scenarios | Module 6, implemented and verified | Show Low, Medium and High demand, capacity and monthly costs |
-| FR08 | Create and monitor at least three budgets | Module 9, Phase 4 | Demonstrate persistence and three budget statuses |
-| FR09 | Analyze resource utilization | Module 10, Phase 4 | Review time series, peaks, and limits of available metrics |
-| FR10 | Demonstrate cost allocation using resource tags | Module 11, Phase 4 | Reconcile tagged and unallocated cost to the full total |
+| FR08 | Create and monitor at least three budgets | Module 9, implemented and verified | Verify five default limits and save a month-specific edit |
+| FR09 | Analyze resource utilization | Module 10, implemented and verified | Review daily CPU/memory, p95, peak, and candidate safeguards |
+| FR10 | Demonstrate cost allocation using resource tags | Module 11, implemented and verified | Reconcile allocated and unallocated costs in each dimension |
 | FR11 | Compare fixed and auto-scaled infrastructure costs | Module 12, Phase 5 | Reconcile instance-hours and load balancer costs for both |
 | FR12 | Evaluate at least two storage optimization scenarios | Module 13, Phase 5 | Compare S3 lifecycle and backup retention changes |
 | FR13 | Generate at least five optimization recommendations | Module 7, implemented and verified. Eight supported opportunities including one allocation finding with zero direct savings. | Inspect supporting evidence and rank potential savings |
-| FR14 | Display results in Streamlit | Implemented and verified for nine Phase 1–3 pages. Remaining pages follow the module schedule. | Launch app, navigate all current pages, exercise controls |
+| FR14 | Display results in Streamlit | Implemented and verified for twelve Phase 1–4 pages. Remaining pages follow the module schedule. | Launch app, navigate all current pages, exercise controls |
 | FR15 | Generate a downloadable cost report | Phase 1 historical cost CSV plus Module 8 management CSV and PDF, implemented and verified. | Reconcile the exported financial figures to Cost Explorer and the selected what-if portfolio |
 
 ## Final submission (Section 10)
 
 | Deliverable | Phase 1 evidence or remaining work | Final acceptance evidence |
 | --- | --- | --- |
-| Complete Python source | Phase 1–3 code in the local repository | All 13 modules pass final acceptance |
-| Streamlit dashboard | Nine working pages and a verified launch | Demonstrate the full Section 6 page set or combined equivalents |
+| Complete Python source | Phase 1–4 code in the local repository | All 13 modules pass final acceptance |
+| Streamlit dashboard | Twelve working pages and a verified launch | Demonstrate the full Section 6 page set or combined equivalents |
 | Floci configuration and setup instructions | [README](../README.md) and [compatibility results](floci_compatibility.md) | Reproduce on a clean setup and rerun probes for later modules |
 | Sample datasets | Versioned [billing fixture](../data/billing/scenario.json), [sample rates](../data/pricing/sample_rates.json), [estimator rate assumptions](../data/pricing/estimate_rates.json), [workload presets](../services/workloads.py), [optimization evidence](../data/optimization/november_2026.json), and CSV exports | Include inputs for every demo scenario and their provenance |
 | GitHub repository | Local Git history; publishing awaits explicit authorization | Supply the authorized repository link |
 | Project documentation | Architecture, compatibility, plan and this matrix | Document final setup, interfaces, assumptions and limitations |
 | Screenshots of major pages | Planned for Phase 5 | Capture representative final pages |
 | Cost analysis and optimization report | Phase 3 CSV and PDF management exports, including baseline, potential savings and risks | Refresh with later module results and export the final management report |
-| Short demonstration and live presentation | Phase 1–3 manual walkthroughs in the README | Run and present the scenario below |
+| Short demonstration and live presentation | Phase 1–4 manual walkthroughs in the README | Run and present the scenario below |
 
 ## Final demonstration (Section 10)
 
@@ -64,9 +64,9 @@ The scenario compares spending with a $5,000 monthly budget and assesses a targe
 | Explore cloud service pricing | Phase 1. Show retrieved EC2 rates and an assumed-rate fallback |
 | Analyze current or simulated expenditure | Phase 1. Show six months and reconcile a monthly cost export |
 | Identify the most expensive services | Phase 1. Show the ranked service chart and table |
-| Compare spending with allocated budget | Phase 3 shows utilization and modeled variance against the $5,000 demonstration budget. Phase 4 adds operational budgets. |
-| Investigate resource utilization | Phase 4. Inspect utilization trends, peaks and data coverage |
-| Identify rightsizing opportunities | Phase 4. Explain requirements and a smaller candidate configuration |
+| Compare spending with allocated budget | Phase 3 shows utilization against the $5,000 demonstration budget. Phase 4 compares the independent $7,000 default departmental plan with the same historical bill. |
+| Investigate resource utilization | Phase 4 shows daily synthetic series, p95, peaks and data coverage. |
+| Identify rightsizing opportunities | Phase 4 checks candidate peak headroom and reuses the same scoped recommendation as Cost Optimizer. |
 | Simulate workload growth | Phase 2, implemented and verified. Increase monthly requests and compare capacity and cost |
 | Compare fixed infrastructure with auto scaling | Phase 5. Compare instance-hours and load balancer charges |
 | Investigate storage and backup costs | Phase 5. Compare age, access and retention scenarios |

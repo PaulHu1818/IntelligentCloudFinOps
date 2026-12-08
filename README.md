@@ -1,6 +1,6 @@
 # Intelligent Cloud FinOps Platform
 
-The Sheridan Cloud Economics dashboard covers historical spending and pricing, hypothetical infrastructure and workload estimates, and evidence-based optimization and management reporting.
+The Sheridan Cloud Economics dashboard covers historical spending and pricing, hypothetical infrastructure and workload estimates, optimization and reporting, departmental budgets, utilization, and cost allocation.
 
 ## Run on Windows
 
@@ -59,5 +59,14 @@ Saved configurations are local to `data/local/scenarios.sqlite3`. Estimates are 
 4. Open **Reports** in the same session and download both management exports. Verify the historical total, selected potential savings, projected spending, separate targets, and creation date. Check that actual Floci snapshot pricing is in its own section. Return to **Cost Optimizer** to download the detailed recommendation CSV.
 
 Savings are potential, and selected recommendations do not change billing or infrastructure. The [optimization and reporting guide](docs/optimization_and_reporting.md) describes evidence, formulas, conflict handling and the worked example.
+
+## Verify Phase 4
+
+1. In **Budget Management**, check November departmental spending of **$5,890.56** against the **$7,000** default plan. Verify Analytics is over by **$35.70**, E-commerce and IT Operations show Warning, Development shows Normal, and Customer Services is below 50%. Reports still uses the separate **$5,000** management demonstration budget.
+2. Create a December departmental limit and reopen the plan to check that it persists and that spending is unavailable outside the billing window. Edit the same limit and download the budget CSV. Verify that November's historical spending is unchanged and that both months have separate limits.
+3. In **Resource Utilization**, switch between `shop-ec2`, `analytics-ec2`, and `dev-ec2`. Verify E-commerce CPU p95 of **24%**, Analytics CPU p95 of **85%**, and Development's idle-subset label. E-commerce shows the same **$324.98/month** modeled rightsizing opportunity as Cost Optimizer.
+4. In **Cost Allocation**, group November by each tag dimension. Verify the billed total is **$5,890.56** for each view. Project unallocated is **$151.68**, including **$51.06** from an entirely untagged scope. Filter for incomplete and untagged resources, then reconcile both CSV exports.
+
+Budget edits are local to `data/local/budgets.sqlite3` and apply to the selected department and month. [Phase 4 sources, formulas and limitations](docs/architecture.md#enterprise-finops)
 
 [Architecture and pricing assumptions](docs/architecture.md) · [Floci diagnostic results](docs/floci_compatibility.md) · [Requirements matrix](docs/requirements_matrix.md) · [Development plan](docs/development_plan.md)
